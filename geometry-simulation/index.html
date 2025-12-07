@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Geometry Explorer</h1>
+            <p>Visualize and classify geometric shapes</p>
+        </header>
+
+        <main>
+            <div class="controls-panel">
+                <div class="input-group">
+                    <label>Input Mode</label>
+                    <div class="mode-toggle">
+                        <label><input type="radio" name="mode" value="regular" checked> Regular (Count)</label>
+                        <label><input type="radio" name="mode" value="custom"> Custom (Lengths)</label>
+                    </div>
+                </div>
+
+                <div class="input-group" id="regularInputGroup">
+                    <label for="sideInput">Number of Sides</label>
+                    <input type="number" id="sideInput" min="0" max="20" value="3" placeholder="e.g., 3">
+                    <span class="hint">Enter 0 or 1 for Circle</span>
+                </div>
+
+                <div class="input-group hidden" id="customInputGroup">
+                    <label for="customSidesInput">Side Lengths</label>
+                    <input type="text" id="customSidesInput" placeholder="e.g., 3, 4, 5">
+                    <span class="hint">Comma-separated numbers</span>
+                </div>
+
+                <div class="button-group">
+                    <button id="drawBtn" class="primary-btn">Draw Shape</button>
+                    <button id="randomizeBtn" class="secondary-btn">Randomize Vertices</button>
+                </div>
+
+                <div class="info-card">
+                    <h2>Metrics</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <span class="metric-label">Perimeter</span>
+                            <span id="perimeterValue" class="metric-value">-</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Area</span>
+                            <span id="areaValue" class="metric-value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h2>Classification</h2>
+                    <div id="classificationResult">
+                        <p class="placeholder-text">Draw a shape to see details</p>
+                    </div>
+                    <div id="angleDetails" class="details-list"></div>
+                    <div id="errorMessage" class="error-message hidden"></div>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="geometryCanvas"></canvas>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
